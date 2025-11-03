@@ -1,0 +1,67 @@
+---
+title: "Applications"
+format: pdf
+---
+
+## Libraries
+
+```{r}
+#| message: false
+library(lubridate)
+library(tidyverse)
+```
+
+## Load data
+
+```{r}
+#| echo: false
+applications_data <- read_tsv("../data/Past elections - Form responses 1.tsv", show_col_types = FALSE)
+```
+
+```{r}
+#| echo: false
+## filter to applications within the current call
+applications_current <- applications_data |> 
+  mutate(Timestamp = dmy_hms(Timestamp)) |> 
+  filter(Timestamp > ymd("2025-10-01")) |> 
+  filter(Timestamp < ymd("2025-11-01"))
+```
+
+Applications this round: `r nrow(applications_current)`
+
+{{< pagebreak >}}
+
+## Application 1
+
+```{r}
+#| echo: false
+application_x <- applications_current[1, ]
+```
+
+**Name:** `r application_x[[2]]`
+
+**Career stage:** `r application_x[[4]]`
+
+**Under-represented group:** `r application_x[[5]]`
+
+**If yes, which group:** `r application_x[[6]]`
+
+**Previously served on (any) CoC committee:** `r application_x[[7]]`
+
+**If yes, where:** `r application_x[[8]]`
+
+**Involvement in Bioconductor:** `r application_x[[9]]`
+
+**What do diversity, equity, and inclusion mean to you and why are they important?**
+
+`r application_x[[10]]`
+
+**Why do you wish to serve on the Bioconductor Code of Conduct Committee?**
+
+`r application_x[[11]]`
+
+**What are two important things in your opinion to ensure a thoughtful response to a report of a Code of Conduct violation?**
+
+`r application_x[[12]]`
+
+**Have you read the Bioconductor Code of Conduct?** `r application_x[[13]]`
