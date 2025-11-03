@@ -29,39 +29,27 @@ applications_current <- applications_data |>
 
 Applications this round: `r nrow(applications_current)`
 
-{{< pagebreak >}}
-
-## Application 1
-
 ```{r}
 #| echo: false
-application_x <- applications_current[1, ]
+#| results: asis
+for (i in seq_len(nrow(applications_current))) {
+  application_x <- applications_current[i, ]
+  cat("{{< pagebreak >}}")
+  cat("\n\n## Application ", i, "\n\n", sep = "")
+  cat("**Name: ** ", application_x[[2]], "\n\n", sep = "")
+  cat("**Career stage: **", application_x[[4]], "\n\n", sep = "")
+  cat("**Under-represented group: **", application_x[[5]], "\n\n", sep = "")
+  cat("**If yes, which group: **", application_x[[6]], "\n\n", sep = "")
+  cat("**Previously served on (any) CoC committee: **", application_x[[7]], "\n\n", sep = "")
+  cat("**If yes, where:** ", application_x[[8]], "\n\n", sep = "")
+  cat("**Involvement in Bioconductor:**\n\n")
+  cat(application_x[[9]], "\n\n", sep = "")
+  cat("**What do diversity, equity, and inclusion mean to you and why are they important?**\n\n")
+  cat(application_x[[10]], "\n\n", sep = "")
+  cat("**Why do you wish to serve on the Bioconductor Code of Conduct Committee?**\n\n")
+  cat(application_x[[11]], "\n\n", sep = "")
+  cat("**What are two important things in your opinion to ensure a thoughtful response to a report of a Code of Conduct violation?**\n\n")
+  cat(application_x[[12]], "\n\n", sep = "")
+  cat("**Have you read the Bioconductor Code of Conduct?**", application_x[[13]], "\n\n", sep = "")
+}
 ```
-
-**Name:** `r application_x[[2]]`
-
-**Career stage:** `r application_x[[4]]`
-
-**Under-represented group:** `r application_x[[5]]`
-
-**If yes, which group:** `r application_x[[6]]`
-
-**Previously served on (any) CoC committee:** `r application_x[[7]]`
-
-**If yes, where:** `r application_x[[8]]`
-
-**Involvement in Bioconductor:** `r application_x[[9]]`
-
-**What do diversity, equity, and inclusion mean to you and why are they important?**
-
-`r application_x[[10]]`
-
-**Why do you wish to serve on the Bioconductor Code of Conduct Committee?**
-
-`r application_x[[11]]`
-
-**What are two important things in your opinion to ensure a thoughtful response to a report of a Code of Conduct violation?**
-
-`r application_x[[12]]`
-
-**Have you read the Bioconductor Code of Conduct?** `r application_x[[13]]`
